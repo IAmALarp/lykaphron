@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Lykaphron</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #000;
+    color: #c0c0c0;
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+.header {
+    background: linear-gradient(180deg, #1a0000 0%, #000 100%);
+    border-bottom: 2px solid #8b0000;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.title {
+    font-size: 42px;
+    color: #fff;
+    text-shadow: 0 0 20px #ff0033;
+    letter-spacing: 3px;
+}
+
+.center {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.big-btn {
+    background: transparent;
+    border: 2px solid #8b0000;
+    color: #ff0033;
+    padding: 20px 50px;
+    font-size: 18px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.big-btn:hover {
+    background: #8b0000;
+    color: #fff;
+    box-shadow: 0 0 20px #ff0033;
+    transform: scale(1.05);
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.95);
+    z-index: 9999;
+}
+
+.modal-content {
+    margin: 5% auto;
+    padding: 20px;
+    width: 80%;
+    max-width: 900px;
+    max-height: 80vh;
+    overflow-y: auto;
+    background: #050505;
+    border: 1px solid #8b0000;
+    box-shadow: 0 0 20px #ff0033;
+}
+
+.close {
+    color: #ff0033;
+    float: right;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.evidence-img {
+    width: 100%;
+    margin: 15px 0;
+    border: 1px solid #8b0000;
+}
+
+video.evidence-img {
+    max-height: 500px;
+}
+
+.label {
+    color: #ff0033;
+    font-size: 12px;
+    margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <div class="title">LYKAPHRON</div>
+</div>
+
+<div class="center">
+    <button class="big-btn" onclick="openEvidence([
+        'https://cdn.discordapp.com/attachments/1462189137024258162/1487152425067483218/Jimmy_-_exploiter.mp4?ex=69c81a20&is=69c6c8a0&hm=eeb9f7f24670950d6462df8b010788887b16cbd964efc50c89ff13473427f9fd&',
+        'https://media.discordapp.net/attachments/1462189137024258162/1487152339407212687/image.png?ex=69c81a0b&is=69c6c88b&hm=8d8d2833ffe798150726e87266234adf670bdcec803d6e41bbc9c7559dea3ddd&=&format=webp&quality=lossless',
+
+        'https://media.discordapp.net/attachments/1462189137024258162/1487152339683901691/image.png?ex=69c81a0b&is=69c6c88b&hm=f0c2e2f0bef763aa7394fe5eedd74b58bf15fcf5499bf5cec4fec6e50c05071f&=&format=webp&quality=lossless',
+        'https://media.discordapp.net/attachments/1462189137024258162/1487152340057329826/image.png?ex=69c81a0b&is=69c6c88b&hm=da59416b837005199b85f45210c1052f16b57d7b93a68a9b43ee8ad9008d9451&=&format=webp&quality=lossless',
+        'https://media.discordapp.net/attachments/1462189137024258162/1487152340422103272/IMG_1338.png?ex=69c81a0b&is=69c6c88b&hm=d6d1f0d9b2195f5523aaa0a9262609262c07aecd5b37a4f8a93c9f1c38a3adb1&=&format=webp&quality=lossless',
+        'https://media.discordapp.net/attachments/1462189137024258162/1487152340912967811/image.png?ex=69c81a0c&is=69c6c88c&hm=35cc8d1f67ebe18b2424268adba473e43c09ab194a5aabc34723094ab236457e&=&format=webp&quality=lossless',
+
+        'https://media.discordapp.net/attachments/1462189137024258162/1487152341265416414/image.png?ex=69c81a0c&is=69c6c88c&hm=0577242705b72a7b8e54fb8076ba64382682070e727f68412a3d9c09d33a0c62&=&format=webp&quality=lossless',
+        'https://media.discordapp.net/attachments/1462189137024258162/1487152341781188721/Lyka2.png?ex=69c81a0c&is=69c6c88c&hm=00bfbff3af16b7b938220595c8728ccc12d6af3d8a12f6c4b9e92b604ba929b2&=&format=webp&quality=lossless',
+
+
+        'https://cdn.discordapp.com/attachments/1462189137024258162/1487155814350458890/Jimmy_-_exploiter2_2.mp4?ex=69c81d48&is=69c6cbc8&hm=319a616b33d12b5797c1bb5af8bfe511c33c0239d1d87ed15e3ef2734ea6ea71&',
+    ])">
+        VIEW ALL EVIDENCE
+    </button>
+</div>
+
+<div id="modal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <div id="images"></div>
+    </div>
+</div>
+
+<script>
+function openEvidence(files) {
+    const container = document.getElementById("images");
+    container.innerHTML = "";
+
+    files.forEach((file, index) => {
+        const label = document.createElement("div");
+        label.className = "label";
+        label.innerText = "Evidence " + (index + 1);
+        container.appendChild(label);
+
+        if (file.includes(".mp4") || file.includes(".webm")) {
+            const video = document.createElement("video");
+            video.src = file;
+            video.controls = true;
+            video.className = "evidence-img";
+            container.appendChild(video);
+        } else {
+            const img = document.createElement("img");
+            img.src = file;
+            img.className = "evidence-img";
+            container.appendChild(img);
+        }
+    });
+
+    document.getElementById("modal").style.display = "block";
+}
+
+function closeModal() {
+    document.getElementById("modal").style.display = "none";
+}
+</script>
+
+</body>
+</html>
